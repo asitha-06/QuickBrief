@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuickBrief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- SCREEN 1: LANDING -->
+<div id="screen-landing" class="screen">
+  <nav class="navbar">
+    <div class="nav-brand">QuickBrief</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="nav-request-btn" onclick="showRequestAccess()">Request Access</button>
+      <a href="http://127.0.0.1:8080/auth/google" class="nav-login-btn">Sign in with Google</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-orb"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">AI-Powered Inbox Intelligence</p>
+      <h1 class="hero-title">Welcome to<br/><span>QuickBrief</span></h1>
+      <p class="hero-sub">Your inbox summarised, classified, and prioritised in seconds.</p>
+    </div>
+  </section>
+
+  <div id="request-box" class="request-box" style="display:none">
+    <div class="request-inner">
+      <h3>Request Access to QuickBrief</h3>
+      <p>Enter your Gmail address. We will add you within <strong>12 hours</strong>.</p>
+      <input class="auth-input" id="request-email-input" type="email" placeholder="yourname@gmail.com" style="margin-top:14px"/>
+      <button class="auth-btn" style="margin-top:4px" onclick="buildRequestLink()">Send Request</button>
+      <p class="request-note">After approval, come back and click <strong>Sign in with Google</strong> above.</p>
+    </div>
+  </div>
+
+  <section class="trust-section">
+    <div class="trust-card">
+      <div class="trust-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+      </div>
+      <h3>Private by Design</h3>
+      <p>We never store your emails. Messages are fetched, classified, and discarded in real time.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      </div>
+      <h3>Smart NLP Classification</h3>
+      <p>Powered by LLaMA 3.3 — every message ranked with a 5-line summary across custom tags.</p>
+    </div>
+    <div class="trust-card">
+      <div class="trust-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1s3.1 1.39 3.1 3.1v2z"/></svg>
+      </div>
+      <h3>OAuth Secured</h3>
+      <p>Sign in via Google OAuth 2.0. Read-only Gmail access only.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">QuickBrief</div>
+      <div class="footer-contact">
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          K. Asitha Bhargavi
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.24 1.02l-2.21 2.2z"/></svg>
+          <a href="tel:9440870077" style="color:inherit;text-decoration:none">9440870077</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:asithakutala@gmail.com" style="color:inherit;text-decoration:none">asithakutala@gmail.com</a>
+        </div>
+      </div>
+      <p class="footer-copy">&copy; 2026 QuickBrief. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- SCREEN 2: ONBOARDING -->
+<div id="screen-onboard" class="screen" style="display:none">
+  <nav class="navbar">
+    <div class="nav-brand">QuickBrief</div>
+    <button class="nav-request-btn" onclick="showRequestInline()">Request Access</button>
+  </nav>
+  <div id="inline-request-box" class="request-box" style="display:none;max-width:420px;margin:16px auto 0">
+    <div class="request-inner">
+      <h3>Request Access</h3>
+      <p>Enter your Gmail to request access. Approval within <strong>12 hours</strong>.</p>
+      <input class="auth-input" id="inline-request-email" type="email" placeholder="yourname@gmail.com" style="margin-top:12px"/>
+      <button class="auth-btn" style="margin-top:4px" onclick="buildInlineRequestLink()">Send Request</button>
+      <p class="request-note">After approval, sign in with Google above.</p>
+    </div>
+  </div>
+  <div class="auth-wrap">
+    <div class="auth-box onboard-box">
+      <h2 class="onboard-title">Set up your QuickBrief</h2>
+      <p class="onboard-sub">Create keyword groups to personalise how your inbox is classified.</p>
+      <p class="auth-label">Your Tags <span class="hint">— group related keywords together</span></p>
+      <div id="ob-tags-list"></div>
+      <button class="add-tag-btn" onclick="addOnboardTag()">+ Add Tag</button>
+      <p class="auth-label" style="margin-top:20px">WhatsApp number <span class="hint">(optional)</span></p>
+      <input class="auth-input" id="ob-whatsapp" type="text" placeholder="+91 9XXXXXXXXX"/>
+      <button class="auth-btn" style="margin-top:24px" onclick="doOnboard()">Continue to Inbox</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: DASHBOARD -->
+<div id="screen-dashboard" class="screen" style="display:none">
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-logo">QuickBrief</div>
+      <p id="dash-user" class="app-user-email"></p>
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="app-btn app-btn-outline" onclick="loadTags()">&#127991; Tags</button>
+      <button class="app-btn app-btn-outline" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="dash-tiles">
+    <div class="tile" onclick="loadMessages()">
+      <div class="tile-icon">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <h3>Email Inbox</h3>
+      <p>Summarised and classified Gmail messages</p>
+    </div>
+    <!-- WhatsApp tile — temporarily disabled -->
+    <div class="tile tile-disabled">
+      <div class="tile-icon" style="background:#f1f5f9;color:#94a3b8">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M16.75 13.96c.25.13.41.2.41.64 0 .44-.37 1.3-1.39 1.79C14.8 16.9 14 17 13.5 17c-.67 0-1.41-.15-2.24-.56A11.5 11.5 0 017 12.22c-.8-1.1-1.37-2.3-1.5-3.34C5.37 7.74 5.8 7 6.8 6.5c.47-.24.95-.36 1.38-.36.2 0 .37.02.52.07.4.13.66.5.87.98l.7 1.65c.13.3.13.56-.02.8l-.41.6c-.13.19-.13.44 0 .63.42.72 1.1 1.5 1.9 2.06.8.57 1.6.9 2.3 1.03.2.03.4 0 .53-.13l.53-.7c.2-.27.44-.33.72-.2l1.95.83z"/></svg>
+      </div>
+      <h3 style="color:#94a3b8">WhatsApp</h3>
+      <p style="color:#94a3b8">Coming soon — temporarily unavailable</p>
+      <span class="coming-soon-badge">Coming Soon</span>
+    </div>
+  </div>
+
+  <!-- Quick Add Group button on dashboard -->
+  <div style="text-align:center;margin-top:-20px">
+    <button class="app-btn" onclick="openTagModal()" style="padding:10px 28px;font-size:14px">
+      + Add Group
+    </button>
+  </div>
+</div>
+
+<!-- SCREEN 4: TAGS MANAGER -->
+<div id="screen-tags" class="screen" style="display:none">
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-logo" onclick="showScreen('screen-dashboard')" style="cursor:pointer">&#8592; QuickBrief</div>
+      <p class="app-user-email">Keyword Tags</p>
+    </div>
+    <button class="app-btn" onclick="openTagModal()">+ New Tag</button>
+  </div>
+  <div class="app-body">
+    <p style="font-size:13px;color:#4b3680;margin-bottom:20px">Tags group your keywords. When an email matches a tag's keywords, it gets labelled and boosted in priority.</p>
+    <div id="tags-grid"></div>
+  </div>
+</div>
+
+<!-- SCREEN 5: EMAIL INBOX -->
+<div id="screen-email" class="screen" style="display:none">
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-logo" onclick="showScreen('screen-dashboard')" style="cursor:pointer">&#8592; QuickBrief</div>
+      <p id="email-user" class="app-user-email"></p>
+    </div>
+    <div class="app-header-right">
+      <button class="app-btn" onclick="loadMessages()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        Refresh
+      </button>
+      <button class="app-btn app-btn-outline" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+  <div class="app-body">
+    <div class="app-filters" id="email-priority-filters">
+      <button class="filter-btn active" onclick="filterMessages('all', this)">All</button>
+      <button class="filter-btn" onclick="filterMessages('important', this)">Important</button>
+      <button class="filter-btn" onclick="filterMessages('important_later', this)">Later</button>
+      <button class="filter-btn" onclick="filterMessages('opportunity', this)">Opportunity</button>
+      <button class="filter-btn" onclick="filterMessages('unimportant', this)">Unimportant</button>
+      <button class="filter-btn" onclick="filterMessages('noise', this)">Noise</button>
+    </div>
+    <p id="status" class="app-status"></p>
+    <div id="message-list"></div>
+  </div>
+</div>
+
+<!-- SCREEN 6: WHATSAPP (disabled) -->
+<div id="screen-whatsapp" class="screen" style="display:none">
+  <div class="app-header">
+    <div class="app-header-left">
+      <div class="app-logo" onclick="showScreen('screen-dashboard')" style="cursor:pointer">&#8592; QuickBrief</div>
+      <p class="app-user-email">WhatsApp Messages</p>
+    </div>
+  </div>
+  <div class="app-body" style="text-align:center;padding-top:80px">
+    <div style="font-size:48px;margin-bottom:16px">🔧</div>
+    <h2 style="font-family:var(--font-display);color:var(--text-dark);margin-bottom:10px">WhatsApp — Coming Soon</h2>
+    <p style="color:var(--text-mid);font-size:14px;max-width:360px;margin:0 auto 24px;line-height:1.7">
+      This feature is temporarily unavailable. We're working on it and will resume soon.
+    </p>
+    <button class="app-btn" onclick="showScreen('screen-dashboard')">Back to Dashboard</button>
+  </div>
+</div>
+
+<!-- TAG MODAL -->
+<div id="tag-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:999;align-items:center;justify-content:center;">
+  <div class="modal-box">
+    <h3 class="modal-title">Create Tag</h3>
+    <input type="hidden" id="modal-tag-id" value=""/>
+    <p class="auth-label">Tag name</p>
+    <input class="auth-input" id="modal-tag-name" placeholder="e.g. Academic, Placement, Friends"/>
+    <p class="auth-label">Keywords <span class="hint">(comma separated)</span></p>
+    <input class="auth-input" id="modal-tag-keywords" placeholder="e.g. assignment, deadline, faculty"/>
+    <p class="auth-label">Colour</p>
+    <div class="color-swatches" id="color-swatches"></div>
+    <input type="hidden" id="modal-tag-color" value="#7c3aed"/>
+    <div style="display:flex;gap:10px;margin-top:20px">
+      <button class="auth-btn" onclick="saveTag()">Save Tag</button>
+      <button class="auth-btn" style="background:transparent;border:1px solid #ddd6fe;color:#4b3680" onclick="closeTagModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
